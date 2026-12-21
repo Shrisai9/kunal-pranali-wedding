@@ -185,30 +185,101 @@ body[data-sky="evening"] .celebrations .section-kicker {
   color: rgba(250, 243, 227, 0.86);
 }
 
-/* Ornate toran (hanging marigold fringe) — sways with scroll + breeze */
-.toran {
-  height: 34px;
-  width: min(88%, 620px);
+/* Lush SVG floral garlands (marigold + mango leaf + jasmine) */
+.garland {
+  display: block;
   margin: 0 auto;
-  background:
-    radial-gradient(circle at 6px 6px, var(--marigold) 4.2px, transparent 4.6px) 0 0 / 18px 18px repeat-x,
-    radial-gradient(circle at 6px 14px, var(--marigold-deep) 3px, transparent 3.4px) 9px 0 / 18px 18px repeat-x;
-  position: relative;
+  overflow: visible;
   transform-origin: top center;
-  rotate: var(--toran-sway, 0deg);
-  animation: toranBreeze 5.2s ease-in-out infinite;
   will-change: transform;
 }
-.toran::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+.garland--hero {
+  position: relative;
+  z-index: 6;
+  width: min(92%, 640px);
+  height: auto;
+  margin-bottom: 1.1rem;
+  flex: 0 0 auto;
+  rotate: var(--garland-sway, 0deg);
+  animation: garlandBreeze 5.2s ease-in-out infinite;
 }
-@keyframes toranBreeze {
+.garland--arch {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 106%;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  animation: garlandBreezeSoft 6.4s ease-in-out infinite;
+}
+.garland--side {
+  position: absolute;
+  top: 48px;
+  width: clamp(28px, 7.5vw, 38px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.95;
+}
+.garland--side-l { left: -12px; }
+.garland--side-r { right: -12px; transform: scaleX(-1); }
+@keyframes garlandBreeze {
   0%, 100% { transform: rotate(-1.3deg); }
   50% { transform: rotate(1.3deg); }
+}
+@keyframes garlandBreezeSoft {
+  0%, 100% { rotate: -0.8deg; }
+  50% { rotate: 0.8deg; }
+}
+
+/* Swinging brass temple bells (Ghanti) */
+.mandap-bell {
+  position: absolute;
+  top: -2px;
+  width: clamp(34px, 8.5vw, 44px);
+  z-index: 4;
+  transform-origin: top center;
+  animation: bellSwing 3.8s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+.mandap-bell--left { left: 3%; }
+.mandap-bell--right { right: 3%; animation-delay: -1.9s; }
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(-3.6deg); }
+  50% { transform: rotate(3.6deg); }
+}
+
+/* Flickering brass diyas at the mandap base */
+.mandap-diya {
+  position: absolute;
+  bottom: 6px;
+  width: clamp(42px, 11.5vw, 56px);
+  z-index: 4;
+  pointer-events: none;
+}
+.mandap-diya--left { left: 4%; }
+.mandap-diya--right { right: 4%; }
+.mandap-diya .diya-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flameFlicker 0.8s ease-in-out infinite alternate;
+}
+.mandap-diya .diya-flame--inner {
+  animation-duration: 0.55s;
+  animation-delay: 0.12s;
+}
+.mandap-diya--right .diya-flame { animation-delay: 0.3s; }
+.mandap-diya .diya-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: diyaGlowPulse 2.6s ease-in-out infinite;
+}
+@keyframes diyaGlowPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
 }
 
 /* ===== Gateway: royal curtains + silk thread + wax seal ===== */
@@ -231,28 +302,34 @@ body[data-sky="evening"] .celebrations .section-kicker {
   transition: transform 1.2s var(--ease);
   will-change: transform;
   background:
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.16) 0 10px, rgba(255,255,255,0.04) 10px 22px, rgba(0,0,0,0.1) 22px 34px),
-    radial-gradient(circle at 50% 22%, #8a2433 0%, var(--maroon) 48%, var(--maroon-deep) 100%);
+    radial-gradient(120% 60% at 18% 0%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(90% 50% at 85% 100%, rgba(0, 0, 0, 0.35), transparent 70%),
+    linear-gradient(100deg, #4a0c15 0%, #6b1420 18%, #8a2433 32%, #5a0f1a 48%, #7a1e2b 62%, #4d0d16 78%, #6b1420 92%, #3d0a12 100%);
+}
+.gateway__curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.10), transparent 22%, rgba(0,0,0,0.14) 42%, transparent 58%, rgba(255,255,255,0.08) 74%, transparent 100%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .gateway__curtain--left {
   left: 0;
   box-shadow: inset -34px 0 70px -34px rgba(0,0,0,0.65);
-  border-right: 2px solid rgba(201,162,39,0.55);
 }
 .gateway__curtain--right {
   right: 0;
   box-shadow: inset 34px 0 70px -34px rgba(0,0,0,0.65);
-  border-left: 2px solid rgba(201,162,39,0.55);
 }
 .gateway__curtain::after {
   content: "";
   position: absolute;
   top: 0; bottom: 0;
-  width: 14px;
-  background:
-    radial-gradient(circle at 50% 6px, var(--gold-light) 3px, transparent 3.6px) 0 0 / 14px 20px repeat-y,
-    linear-gradient(180deg, rgba(201,162,39,0.5), rgba(201,162,39,0.15));
-  opacity: 0.8;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(230,199,106,0.5), rgba(230,199,106,0.12) 45%, rgba(230,199,106,0.38));
+  opacity: 0.6;
+  pointer-events: none;
 }
 .gateway__curtain--left::after { right: 0; }
 .gateway__curtain--right::after { left: 0; }
@@ -277,7 +354,7 @@ body[data-sky="evening"] .celebrations .section-kicker {
 .gateway__arch {
   position: relative;
   width: min(90vw, 460px);
-  padding: clamp(1.8rem, 6vw, 3rem) clamp(1.2rem, 5.5vw, 2.6rem) clamp(1.6rem, 5vw, 2.4rem);
+  padding: clamp(3.9rem, 11.5vw, 5.2rem) clamp(1.2rem, 5.5vw, 2.6rem) clamp(1.9rem, 5.5vw, 2.6rem);
   text-align: center;
   border: 1px solid rgba(201,162,39,0.55);
   border-radius: 220px 220px 20px 20px;
@@ -291,7 +368,6 @@ body[data-sky="evening"] .celebrations .section-kicker {
   from { opacity: 0; transform: translateY(24px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
-.gateway .toran { margin-bottom: 0.9rem; }
 .blessing {
   font-family: var(--deva);
   color: var(--gold);
@@ -299,32 +375,18 @@ body[data-sky="evening"] .celebrations .section-kicker {
   font-size: clamp(1rem, 3.6vw, 1.3rem);
   text-align: center;
 }
-.blessing--gateway { margin-bottom: 0.7rem; }
-.gateway__names {
-  font-family: var(--script);
-  color: var(--gold-light);
-  font-size: clamp(2.7rem, 11.5vw, 4.4rem);
-  line-height: 1.02;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  text-shadow: 0 2px 18px rgba(232,160,32,0.35);
-}
-.gateway__names .amp {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.42em;
-  color: var(--gold);
-  margin: -0.15em 0;
-}
-.gateway__sub {
+.blessing--gateway { width: fit-content; margin: 0 auto 0.55rem; }
+.gateway__title {
   font-family: var(--display);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.32em;
-  font-size: clamp(0.62rem, 2.4vw, 0.78rem);
-  color: rgba(250,243,227,0.75);
-  margin: 0.7rem 0 1.1rem;
+  letter-spacing: 0.24em;
+  font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--gold-light);
+  max-width: 15ch;
+  margin: 0.35rem auto 0.95rem;
+  text-shadow: 0 2px 18px rgba(232,160,32,0.35);
 }
 
 /* Silk thread pull */
@@ -404,7 +466,8 @@ body[data-sky="evening"] .celebrations .section-kicker {
 }
 .seal__mono span { font-size: 0.72em; color: var(--gold); padding: 0 1px; }
 .gateway__hint {
-  margin-top: 0.6rem;
+  width: fit-content;
+  margin: 0.6rem auto 0;
   font-family: var(--display);
   text-transform: uppercase;
   letter-spacing: 0.24em;
@@ -417,7 +480,8 @@ body[data-sky="evening"] .celebrations .section-kicker {
   50% { opacity: 1; }
 }
 .gateway__date {
-  margin-top: 0.7rem;
+  width: fit-content;
+  margin: 0.7rem auto 0;
   font-family: var(--display);
   letter-spacing: 0.2em;
   font-size: 0.68rem;
@@ -512,12 +576,6 @@ body[data-sky="evening"] .celebrations .section-kicker {
 .hero.is-unfolded .letter-flap--left { transform: rotateY(178deg); opacity: 0; }
 .hero.is-unfolded .letter-flap--right { transform: rotateY(-178deg); opacity: 0; }
 
-.toran--hero {
-  position: relative;
-  z-index: 6;
-  margin-bottom: 1.4rem;
-  flex: 0 0 auto;
-}
 .hero .blessing { margin-bottom: 1rem; }
 .hero__title {
   font-family: var(--display);
@@ -1211,5 +1269,8 @@ body[data-sky="evening"] .celebrations .section-kicker {
   .card__foil { display: none; }
   .lantern { display: none; }
   .mandala { transform: translate(-50%, -50%) rotate(0deg); }
-  .toran { animation: none; rotate: 0deg; }
+  .garland { animation: none; rotate: 0deg; }
+  .mandap-bell { animation: none; transform: none; }
+  .mandap-diya .diya-flame { animation: none; }
+  .mandap-diya .diya-halo { animation: none; opacity: 0.85; transform: none; }
 }

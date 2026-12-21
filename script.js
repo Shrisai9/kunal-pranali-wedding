@@ -540,17 +540,17 @@
     }
   })();
 
-  /* ---------------- Swaying marigold toran (scroll + breeze) ---------------- */
-  (function toranSway() {
+  /* ---------------- Swaying floral garlands (scroll + breeze) ---------------- */
+  (function garlandSway() {
     if (reduceMotion) return;
-    var torans = document.querySelectorAll(".toran");
-    if (!torans.length) return;
+    var garlands = document.querySelectorAll(".garland");
+    if (!garlands.length) return;
     var ticking = false;
     function update() {
       ticking = false;
       var sy = window.scrollY || window.pageYOffset || 0;
       var deg = Math.sin(sy / 150) * 2.4;
-      for (var i = 0; i < torans.length; i++) torans[i].style.setProperty("--toran-sway", deg.toFixed(2) + "deg");
+      for (var i = 0; i < garlands.length; i++) garlands[i].style.setProperty("--garland-sway", deg.toFixed(2) + "deg");
     }
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
