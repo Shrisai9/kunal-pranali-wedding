@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#5a0f1a" />
+<title>Kunal &amp; Pranali — The Wedding Invitation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235a0f1a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e8a020'/%3E%3C/svg%3E" />
+<meta name="description" content="With love, the Gandhe family invite you to the wedding of Kunal & Pranali — 31 December 2026 – 01 January 2027, Pune." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Ambient petals / bokeh canvas -->
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ============ TAP TO ENTER GATEWAY ============ -->
+<div id="gateway" class="gateway" role="dialog" aria-modal="true" aria-label="Wedding invitation gateway">
+  <div class="gateway__veil"></div>
+  <div class="gateway__arch">
+    <div class="toran" aria-hidden="true"></div>
+    <p class="blessing blessing--gateway">|| श्री गणेशाय नमः ||</p>
+    <div class="gateway__names">
+      <span class="script">Kunal</span>
+      <span class="amp">&amp;</span>
+      <span class="script">Pranali</span>
+    </div>
+    <p class="gateway__sub">The Wedding Invitation</p>
+    <button id="enterBtn" class="enter-btn" type="button">
+      <span>Tap to Open Invitation</span>
+      <span class="enter-btn__shine" aria-hidden="true"></span>
+    </button>
+    <p class="gateway__date">31 Dec 2026 · Pune</p>
+  </div>
+</div>
+
+<!-- ============ MAIN SITE ============ -->
+<main id="site" class="site" aria-hidden="true">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="toran toran--hero" aria-hidden="true"></div>
+    <p class="blessing">|| श्री गणेशाय नमः ||</p>
+    <h1 class="hero__title">The Wedding Invitation</h1>
+    <div class="hero__rule" aria-hidden="true"><span></span><i></i><span></span></div>
+    <p class="hero__invite">Mrs. Madhuri &amp; Mr. Sanjay Gandhe<br class="sm-only" /> cordially invite you to the wedding of their elder son</p>
+    <div class="hero__couple">
+      <span class="script hero__name">Kunal</span>
+      <span class="hero__with">with</span>
+      <span class="script hero__name">Pranali</span>
+    </div>
+    <p class="hero__parentage">Elder daughter of Mrs. Manisha &amp; Mr. Pramod Bahirat</p>
+    <p class="hero__date">31 December 2026 – 01 January 2027 &nbsp;·&nbsp; Pune</p>
+    <a href="#countdown" class="scroll-cue" aria-label="Scroll to countdown"><span></span></a>
+  </header>
+
+  <!-- Countdown + Scratch -->
+  <section class="countdown-section" id="countdown" aria-labelledby="cd-heading">
+    <h2 id="cd-heading" class="section-title">Counting the Moments</h2>
+    <p class="section-kicker">Until we celebrate the sacred Muhurat</p>
+
+    <div class="countdown-card">
+      <div class="countdown" id="countdownGrid" role="timer" aria-live="polite">
+        <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+        <div class="cd-dot" aria-hidden="true">·</div>
+        <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+        <div class="cd-dot" aria-hidden="true">·</div>
+        <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-dot" aria-hidden="true">·</div>
+        <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Seconds</span></div>
+      </div>
+      <p class="countdown-note" id="cdNote">Muhurat · Friday, 1 January 2027 · 1:57 PM</p>
+    </div>
+
+    <div class="scratch-wrap">
+      <p class="scratch-hint">Scratch to reveal the Save the Date</p>
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-reveal">
+          <p class="script scratch-script">Save the Date</p>
+          <p class="scratch-names">Kunal &amp; Pranali</p>
+          <p class="scratch-date">01 · 01 · 2027</p>
+          <p class="scratch-city">Pune</p>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch to reveal save the date"></canvas>
+      </div>
+      <button id="revealBtn" class="ghost-btn" type="button">Reveal</button>
+    </div>
+  </section>
+
+  <!-- Celebrations -->
+  <section class="celebrations" aria-labelledby="cel-heading">
+    <h2 id="cel-heading" class="section-title">The Celebrations</h2>
+    <p class="section-kicker">Four days of love, ritual &amp; joy</p>
+
+    <div class="cards" id="cards">
+      <!-- Haldi -->
+      <article class="card" data-event="haldi">
+        <div class="card__index">01 / 04</div>
+        <div class="card__art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Brass thali with turmeric">
+            <circle cx="60" cy="64" r="34" fill="none" stroke="#c9a227" stroke-width="3"/>
+            <circle cx="60" cy="64" r="27" fill="#f7ecd5" stroke="#e8a020" stroke-width="2"/>
+            <path d="M40 70c6-10 34-10 40 0-6 12-34 12-40 0z" fill="#e8a020"/>
+            <path d="M46 66c5-6 23-6 28 0" fill="none" stroke="#b06a12" stroke-width="2"/>
+            <circle cx="60" cy="40" r="5" fill="#d9822b"/>
+            <circle cx="78" cy="52" r="4" fill="#f0a830"/>
+            <circle cx="42" cy="52" r="4" fill="#f0a830"/>
+            <path d="M60 34v-8M56 30l4-4 4 4" fill="none" stroke="#b06a12" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="card__title">Haldi</h3>
+        <p class="card__when">Thursday, 31 December 2026</p>
+        <p class="card__time">Begins at 4:00 PM</p>
+        <p class="card__desc">Turmeric, laughter and a golden glow before the big day.</p>
+        <div class="card__actions">
+          <button class="pill pill--gold ics-btn" type="button" data-ics="haldi">Add to Calendar</button>
+          <a class="pill pill--outline" href="https://maps.app.goo.gl/W7RrJpgbSmVqwRqj8" target="_blank" rel="noopener">View Location ↗</a>
+        </div>
+      </article>
+
+      <!-- Sangeet -->
+      <article class="card" data-event="sangeet">
+        <div class="card__index">02 / 04</div>
+        <div class="card__art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Dholak with musical notes">
+            <path d="M40 50c0-8 40-8 40 0v20c0 8-40 8-40 0z" fill="#8a3b1f" stroke="#5a0f1a" stroke-width="2"/>
+            <ellipse cx="60" cy="50" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
+            <ellipse cx="60" cy="70" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
+            <path d="M44 54v12M52 52v16M60 52v16M68 52v16M76 54v12" stroke="#c9a227" stroke-width="1.5"/>
+            <path d="M86 38l6-6m-3 10l6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="90" cy="44" r="3" fill="#c9a227"/>
+            <path d="M30 40l-6-6m3 10l-6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="26" cy="44" r="3" fill="#c9a227"/>
+          </svg>
+        </div>
+        <h3 class="card__title">Sangeet</h3>
+        <p class="card__when">Thursday, 31 December 2026</p>
+        <p class="card__time">Begins at 8:00 PM</p>
+        <p class="card__desc">An evening of music, dance and celebration.</p>
+        <div class="card__actions">
+          <button class="pill pill--gold ics-btn" type="button" data-ics="sangeet">Add to Calendar</button>
+          <a class="pill pill--outline" href="https://maps.app.goo.gl/W7RrJpgbSmVqwRqj8" target="_blank" rel="noopener">View Location ↗</a>
+        </div>
+      </article>
+
+      <!-- Vidhi -->
+      <article class="card" data-event="vidhi">
+        <div class="card__index">03 / 04</div>
+        <div class="card__art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Kalash with mango leaves and diya">
+            <path d="M44 58c0-6 32-6 32 0v14c0 10-32 10-32 0z" fill="#c9a227" stroke="#8a6d12" stroke-width="2"/>
+            <rect x="50" y="50" width="20" height="8" rx="2" fill="#d9822b"/>
+            <path d="M52 50c-3-8 3-12 8-16 5 4 11 8 8 16" fill="#3f7a3a"/>
+            <path d="M60 34v-6" stroke="#8a6d12" stroke-width="2"/>
+            <circle cx="60" cy="26" r="4" fill="#e8a020"/>
+            <path d="M30 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
+            <path d="M38 80c0-4 0-6 0-6" stroke="#e8a020" stroke-width="2" stroke-linecap="round"/>
+            <path d="M74 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
+            <path d="M82 80c0-4 0-6 0-6" stroke="#e8a020" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="card__title">Vidhi</h3>
+        <p class="card__when">Friday, 01 January 2027</p>
+        <p class="card__time">Begins at 8:00 AM</p>
+        <p class="card__desc">Sacred rituals and blessings to begin the wedding day.</p>
+        <div class="card__actions">
+          <button class="pill pill--gold ics-btn" type="button" data-ics="vidhi">Add to Calendar</button>
+          <a class="pill pill--outline" href="https://maps.app.goo.gl/W7RrJpgbSmVqwRqj8" target="_blank" rel="noopener">View Location ↗</a>
+        </div>
+      </article>
+
+      <!-- Wedding -->
+      <article class="card card--feature" data-event="wedding">
+        <div class="card__index">04 / 04</div>
+        <div class="card__art" aria-hidden="true">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Twin marigold varmala garlands">
+            <path d="M34 40c0 26 26 44 26 44s26-18 26-44" fill="none" stroke="#3f7a3a" stroke-width="2"/>
+            <g fill="#e8a020">
+              <circle cx="34" cy="40" r="5"/><circle cx="40" cy="52" r="5"/><circle cx="47" cy="63" r="5"/><circle cx="55" cy="73" r="5"/><circle cx="60" cy="84" r="5"/>
+            </g>
+            <g fill="#f0a830">
+              <circle cx="86" cy="40" r="5"/><circle cx="80" cy="52" r="5"/><circle cx="73" cy="63" r="5"/><circle cx="65" cy="73" r="5"/>
+            </g>
+            <circle cx="60" cy="30" r="4" fill="#c9a227"/>
+            <path d="M60 34v-8" stroke="#c9a227" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="card__title">Wedding</h3>
+        <p class="card__when">Friday, 01 January 2027</p>
+        <p class="card__time">Auspicious Muhurat · 1:57 PM</p>
+        <p class="card__desc">Join us as we begin our forever, to the sacred sounds of the Mangalashtak.</p>
+        <p class="card__lunch">Wedding Lunch · 12:00 Noon – 3:00 PM</p>
+        <div class="card__actions">
+          <button class="pill pill--gold ics-btn" type="button" data-ics="wedding">Add to Calendar</button>
+          <a class="pill pill--outline" href="https://maps.app.goo.gl/W7RrJpgbSmVqwRqj8" target="_blank" rel="noopener">View Location ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Venue -->
+  <section class="venue" aria-labelledby="venue-heading">
+    <h2 id="venue-heading" class="section-title">The Venue</h2>
+    <div class="venue-card">
+      <div class="venue-card__pin" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" fill="currentColor"/></svg>
+      </div>
+      <p class="venue-card__name">Laxmi Garden Lake View Lawns</p>
+      <p class="venue-card__addr">Agalambe Phata, Bahuli Road, Khadakwasla,<br />Kudje, Pune – 411023</p>
+      <a class="pill pill--gold venue-card__btn" href="https://maps.app.goo.gl/W7RrJpgbSmVqwRqj8" target="_blank" rel="noopener">Open in Google Maps</a>
+      <p class="venue-card__all">All four celebrations take place at this venue.</p>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <footer class="closing">
+    <div class="closing__orn" aria-hidden="true">❦</div>
+    <p class="script closing__love">With love,</p>
+    <p class="closing__family">the Gandhe family</p>
+    <p class="closing__date">31 December 2026 – 01 January 2027 · Pune</p>
+  </footer>
+</main>
+
+<!-- Music toggle -->
+<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient music" title="Ambient music">
+  <svg class="music-toggle__on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg>
+  <svg class="music-toggle__off" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z" fill="currentColor"/></svg>
+</button>
+
+<script src="script.js" defer></script>
+</body>
+</html>
