@@ -590,12 +590,13 @@ body[data-sky="evening"] .celebrations .section-kicker {
 .hero__with {
   font-family: var(--serif);
   font-style: italic;
-  color: var(--gold);
-  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: var(--maroon);
+  font-size: clamp(1.2rem, 3.4vw, 1.6rem);
 }
 .hero__parentage {
   font-size: clamp(0.9rem, 2.4vw, 1.02rem);
-  color: var(--ink-soft);
+  color: var(--ink);
   font-style: italic;
   margin-top: 0.4rem;
 }
