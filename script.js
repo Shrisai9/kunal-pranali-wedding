@@ -7,8 +7,9 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var musicApi = null;
+  var petalsApi = null;
 
-  /* ---------------- Petals / bokeh / diya glow canvas ---------------- */
+  /* ---------------- Petals / bokeh / tap-burst canvas ---------------- */
   (function petals() {
     var canvas = document.getElementById("petals");
     if (!canvas) return;
@@ -16,10 +17,17 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0;
     var flakes = [];
-    var running = true;
+    var bursts = [];
+    var burstCap = 120;
+    var burstTotal = 0;
+    var running = false;
     var rafId = null;
+    var lastT = 0;
 
     var COLORS = ["#e8a020", "#f2b63f", "#d9822b", "#f6d27a", "#e0952b"];
+    var BURST_COLORS = ["#e8a020", "#f2b63f", "#d9822b", "#f6d27a", "#ffe08a", "#c2185b", "#e0457b", "#d81b60"];
+
+    document.body.dataset.burst = "0";
 
     function resize() {
       w = window.innerWidth;
@@ -29,11 +37,13 @@
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      burstCap = w < 600 ? 70 : 130;
       build();
+      while (bursts.length > burstCap) bursts.shift();
     }
 
     function build() {
-      var count = w < 600 ? 16 : 30;
+      var count = w < 600 ? 14 : 26;
       flakes = [];
       for (var i = 0; i < count; i++) {
         flakes.push({
@@ -51,14 +61,39 @@
       }
     }
 
-    function draw() {
-      if (!running) return;
+    function burst(x, y, count) {
+      if (reduceMotion) return 0;
+      var n = count || (w < 600 ? 18 : 22);
+      for (var i = 0; i < n; i++) {
+        bursts.push({
+          x: x + (Math.random() - 0.5) * 36,
+          y: y + (Math.random() - 0.5) * 20,
+          vx: (Math.random() - 0.5) * 5.4,
+          vy: -(1.8 + Math.random() * 4.6),
+          r: 2.6 + Math.random() * 3.8,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.26,
+          color: BURST_COLORS[(Math.random() * BURST_COLORS.length) | 0],
+          life: 1,
+          decay: 0.012 + Math.random() * 0.008
+        });
+      }
+      while (bursts.length > burstCap) bursts.shift();
+      burstTotal++;
+      document.body.dataset.burst = String(burstTotal);
+      if (!document.hidden) start();
+      return n;
+    }
+
+    function paint(now) {
+      var dt = lastT ? Math.min(2.5, (now - lastT) / 16.667) : 1;
+      lastT = now || 0;
       ctx.clearRect(0, 0, w, h);
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.sway += f.swaySpeed;
-        f.x += f.vx + Math.sin(f.sway) * 0.6;
-        f.y += f.vy;
+        f.sway += f.swaySpeed * dt;
+        f.x += (f.vx + Math.sin(f.sway) * 0.6) * dt;
+        f.y += f.vy * dt;
         if (f.y - f.r > h) { f.y = -f.r; f.x = Math.random() * w; }
         if (f.x < -20) f.x = w + 20;
         if (f.x > w + 20) f.x = -20;
@@ -82,12 +117,33 @@
           ctx.fill();
         }
       }
+      for (var j = bursts.length - 1; j >= 0; j--) {
+        var b = bursts[j];
+        b.vy += 0.085 * dt;
+        b.vx *= Math.pow(0.985, dt);
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.rot += b.vrot * dt;
+        b.life -= b.decay * dt;
+        if (b.life <= 0 || b.y > h + 40) { bursts.splice(j, 1); continue; }
+        var a = b.life < 0.35 ? b.life / 0.35 : 1;
+        ctx.globalAlpha = Math.max(0, a) * 0.95;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(b.x, b.y, b.r, b.r * 0.62, b.rot, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.globalAlpha = 1;
-      rafId = requestAnimationFrame(draw);
     }
 
+    function loop(now) {
+      if (!running) return;
+      paint(now);
+      rafId = requestAnimationFrame(loop);
+    }
     function start() {
-      if (rafId === null) { running = true; rafId = requestAnimationFrame(draw); }
+      if (reduceMotion) return;
+      if (rafId === null) { running = true; lastT = 0; rafId = requestAnimationFrame(loop); }
     }
     function stop() {
       running = false;
@@ -95,7 +151,7 @@
     }
 
     resize();
-    if (!reduceMotion) start(); else draw();
+    if (!reduceMotion) start(); else { running = false; paint(0); }
 
     var resizeTimer;
     window.addEventListener("resize", function () {
@@ -106,12 +162,15 @@
       if (document.hidden) stop();
       else if (!reduceMotion) start();
     });
+
+    petalsApi = { burst: burst };
   })();
 
   /* ---------------- Gateway: pull the golden thread ---------------- */
   var gateway = document.getElementById("gateway");
   var threadPull = document.getElementById("threadPull");
   var site = document.getElementById("site");
+  var hero = document.getElementById("hero");
   var entered = false;
 
   function enter() {
@@ -122,10 +181,19 @@
     site.removeAttribute("aria-hidden");
     gateway.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    document.body.dataset.entered = "true";
     // auto-start the melody softly (inside the user gesture)
     if (musicApi && !musicApi.isPlaying()) {
       try { musicApi.play(); } catch (e) {}
     }
+    // royal folded letter unfolds as you enter
+    setTimeout(function () {
+      if (hero) hero.classList.add("is-unfolded");
+    }, 280);
+    // soft celebratory petal shower as the letter opens
+    setTimeout(function () {
+      if (petalsApi) petalsApi.burst(window.innerWidth / 2, window.innerHeight * 0.36, window.innerWidth < 600 ? 20 : 26);
+    }, 760);
     setTimeout(function () {
       if (gateway && gateway.parentNode) gateway.style.display = "none";
     }, 1450);
@@ -181,6 +249,29 @@
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); enter(); }
     });
   }
+
+  /* ---------------- Tap / click petal bursts ---------------- */
+  (function burstFx() {
+    if (reduceMotion || !petalsApi) return;
+    function size() { return window.innerWidth < 600 ? 18 : 22; }
+    if (hero) {
+      hero.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest("a, button")) return;
+        petalsApi.burst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.4, size());
+      });
+    }
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      (function (card) {
+        card.addEventListener("click", function (e) {
+          var r = card.getBoundingClientRect();
+          var x = e.clientX > 0 ? e.clientX : r.left + r.width / 2;
+          var y = e.clientY > 0 ? e.clientY : r.top + r.height / 3;
+          petalsApi.burst(x, y, size());
+        });
+      })(cards[i]);
+    }
+  })();
 
   /* ---------------- Countdown ---------------- */
   (function countdown() {
@@ -449,128 +540,103 @@
     }
   })();
 
-  /* ---------------- Scroll-linked golden silk thread ---------------- */
-  (function threadTimeline() {
-    var rail = document.getElementById("threadRail");
-    var svg = document.getElementById("threadSvg");
-    var path = document.getElementById("threadPath");
-    var nodesG = document.getElementById("threadNodes");
-    var siteEl = document.getElementById("site");
-    if (!rail || !svg || !path || !nodesG || !siteEl) return;
-
-    var W = 64;
-    var AMP = 9;
-    var totalLen = 0;
-    var nodeEls = [];
-    var milestones = Array.prototype.slice.call(document.querySelectorAll("[data-thread]"));
-    var NS = "http://www.w3.org/2000/svg";
-    var resizeT = null;
-
-    function waveX(y) { return W / 2 + Math.sin(y / 170) * AMP; }
-
-    function topWithin(el, root) {
-      var y = 0;
-      var node = el;
-      while (node && node !== root) {
-        y += node.offsetTop;
-        node = node.offsetParent;
-      }
-      if (node !== root) {
-        var r = el.getBoundingClientRect();
-        var rr = root.getBoundingClientRect();
-        return r.top - rr.top;
-      }
-      return y;
-    }
-
-    function build() {
-      W = window.innerWidth <= 640 ? 28 : 64;
-      AMP = W < 40 ? 4 : 9;
-      var siteH = Math.max(siteEl.scrollHeight, 1);
-      svg.setAttribute("width", W);
-      svg.setAttribute("height", siteH);
-      svg.setAttribute("viewBox", "0 0 " + W + " " + siteH);
-
-      var pts = [];
-      var step = 26;
-      var y = 0;
-      while (y <= siteH) {
-        pts.push((pts.length ? "L" : "M") + waveX(y).toFixed(1) + " " + y.toFixed(1));
-        y += step;
-      }
-      pts.push("L" + waveX(siteH).toFixed(1) + " " + siteH.toFixed(1));
-      path.setAttribute("d", pts.join(" "));
-      try { totalLen = path.getTotalLength(); } catch (e) { totalLen = siteH; }
-      path.style.strokeDasharray = totalLen + " " + totalLen;
-      path.style.strokeDashoffset = reduceMotion ? 0 : totalLen;
-
-      while (nodesG.firstChild) nodesG.removeChild(nodesG.firstChild);
-      nodeEls = [];
-      var lastY = -999;
-      milestones.forEach(function (el) {
-        var ny = topWithin(el, siteEl) + Math.min(el.offsetHeight * 0.5, 150);
-        if (Math.abs(ny - lastY) < 42) ny = lastY + 42;
-        ny = Math.max(0, Math.min(siteH, ny));
-        lastY = ny;
-        var nx = waveX(ny);
-        var g = document.createElementNS(NS, "g");
-        g.setAttribute("class", "thread-node");
-        g.setAttribute("transform", "translate(" + nx.toFixed(1) + " " + ny.toFixed(1) + ")");
-        var halo = document.createElementNS(NS, "circle");
-        halo.setAttribute("class", "thread-node__halo");
-        halo.setAttribute("r", "8.5");
-        var core = document.createElementNS(NS, "circle");
-        core.setAttribute("class", "thread-node__core");
-        core.setAttribute("r", "3.4");
-        g.appendChild(halo);
-        g.appendChild(core);
-        nodesG.appendChild(g);
-        nodeEls.push({ y: ny, el: g });
-      });
-      rail.style.height = siteH + "px";
-      update();
-    }
-
-    function update() {
-      if (!totalLen) return;
-      if (reduceMotion) {
-        path.style.strokeDashoffset = 0;
-        for (var k = 0; k < nodeEls.length; k++) nodeEls[k].el.classList.add("is-lit");
-        return;
-      }
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var scrollY = window.scrollY || window.pageYOffset || 0;
-      var siteTop = siteEl.getBoundingClientRect().top + scrollY;
-      var siteH = Math.max(siteEl.scrollHeight, 1);
-      var maxScroll = Math.max(1, siteH - vh);
-      var relScroll = Math.max(0, scrollY - siteTop);
-      var p = Math.max(0, Math.min(1, relScroll / maxScroll));
-      var drawn = Math.max(0.035, p) * totalLen;
-      path.style.strokeDashoffset = (totalLen - drawn).toFixed(2);
-      for (var i = 0; i < nodeEls.length; i++) {
-        if (drawn >= nodeEls[i].y - 6) nodeEls[i].el.classList.add("is-lit");
-        else nodeEls[i].el.classList.remove("is-lit");
-      }
-    }
-
+  /* ---------------- Swaying marigold toran (scroll + breeze) ---------------- */
+  (function toranSway() {
+    if (reduceMotion) return;
+    var torans = document.querySelectorAll(".toran");
+    if (!torans.length) return;
     var ticking = false;
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(function () { ticking = false; update(); });
-      }
+    function update() {
+      ticking = false;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      var deg = Math.sin(sy / 150) * 2.4;
+      for (var i = 0; i < torans.length; i++) torans[i].style.setProperty("--toran-sway", deg.toFixed(2) + "deg");
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeT);
-      resizeT = setTimeout(build, 200);
-    });
-
-    build();
-    window.addEventListener("load", build);
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   })();
 
-  /* ---------------- Unfurling cards + SVG parallax ---------------- */
+  /* ---------------- Scroll-rotating sacred mandala ---------------- */
+  (function mandala() {
+    var svg = document.getElementById("mandala");
+    if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    function node(name, attrs) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
+    }
+    var g = node("g", {});
+    g.appendChild(node("circle", { cx: 100, cy: 100, r: 96, fill: "none", stroke: "#c9a227", "stroke-width": 1.2, "stroke-dasharray": "2 5" }));
+    g.appendChild(node("circle", { cx: 100, cy: 100, r: 84, fill: "none", stroke: "#c9a227", "stroke-width": 1 }));
+    var i, p;
+    for (i = 0; i < 12; i++) {
+      p = node("path", { d: "M100 100 C 88 74, 88 40, 100 16 C 112 40, 112 74, 100 100 Z", fill: "none", stroke: "#c9a227", "stroke-width": 1.2, transform: "rotate(" + (i * 30) + " 100 100)" });
+      g.appendChild(p);
+    }
+    for (i = 0; i < 12; i++) {
+      p = node("path", { d: "M100 100 C 93 84, 93 64, 100 48 C 107 64, 107 84, 100 100 Z", fill: "rgba(232,160,32,0.16)", stroke: "#c9a227", "stroke-width": 1, transform: "rotate(" + (i * 30 + 15) + " 100 100)" });
+      g.appendChild(p);
+    }
+    for (i = 0; i < 24; i++) {
+      var a = (i * 15) * Math.PI / 180;
+      g.appendChild(node("circle", { cx: (100 + Math.cos(a) * 90).toFixed(2), cy: (100 + Math.sin(a) * 90).toFixed(2), r: i % 2 ? 1.5 : 2.3, fill: "#c9a227", opacity: 0.9 }));
+    }
+    g.appendChild(node("circle", { cx: 100, cy: 100, r: 30, fill: "none", stroke: "#c9a227", "stroke-width": 1.2 }));
+    g.appendChild(node("circle", { cx: 100, cy: 100, r: 6, fill: "rgba(232,160,32,0.35)", stroke: "#c9a227", "stroke-width": 1 }));
+    svg.appendChild(g);
+
+    if (reduceMotion) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var sy = window.scrollY || window.pageYOffset || 0;
+      svg.style.setProperty("--mandala-rot", (sy * 0.07).toFixed(2) + "deg");
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+
+  /* ---------------- Time-of-day sky phases ---------------- */
+  (function skyPhases() {
+    var sky = document.getElementById("sky");
+    if (!sky) return;
+    var sangeet = document.querySelector('.card[data-event="sangeet"]');
+    var vidhi = document.querySelector('.card[data-event="vidhi"]');
+    if (!sangeet || !vidhi) return;
+    var sCenter = 0, vCenter = 0, ticking = false;
+
+    function docCenter(el) {
+      var r = el.getBoundingClientRect();
+      return r.top + (window.scrollY || window.pageYOffset || 0) + r.height / 2;
+    }
+    function measure() {
+      sCenter = docCenter(sangeet);
+      vCenter = docCenter(vidhi);
+    }
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var ref = (window.scrollY || window.pageYOffset || 0) + vh * 0.5;
+      var phase = ref < sCenter - vh * 0.12 ? "afternoon" : (ref < vCenter - vh * 0.12 ? "evening" : "morning");
+      if (sky.dataset.phase !== phase) sky.dataset.phase = phase;
+      if (document.body.dataset.sky !== phase) document.body.dataset.sky = phase;
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", function () { measure(); onScroll(); });
+    window.addEventListener("load", function () { measure(); onScroll(); });
+    measure();
+    update();
+  })();
+
+  /* ---------------- Alternating-glide cards + SVG parallax ---------------- */
   (function motion() {
     var cards = document.querySelectorAll(".card");
     var arts = document.querySelectorAll(".card__art");
@@ -589,8 +655,11 @@
         if (!card.classList.contains("is-in")) {
           var rect = card.getBoundingClientRect();
           if (rect.top < vh * 0.9) {
-            card.style.transitionDelay = (i % 2) * 90 + "ms";
-            card.classList.add("is-in");
+            (function (c, delay) {
+              c.style.transitionDelay = delay + "ms";
+              c.classList.add("is-in");
+              setTimeout(function () { c.style.transitionDelay = ""; }, 1400);
+            })(card, (i % 2) * 90);
           }
         }
       }

@@ -14,7 +14,26 @@
 </head>
 <body>
 
-<!-- Ambient petals / bokeh canvas -->
+<!-- Time-of-day ambient sky -->
+<div class="sky" id="sky" data-phase="afternoon" aria-hidden="true">
+  <div class="sky__layer sky__afternoon"></div>
+  <div class="sky__layer sky__evening">
+    <div class="sky__stars"></div>
+    <div class="sky__moon"></div>
+    <div class="sky__lanterns">
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+      <span class="lantern"></span>
+    </div>
+  </div>
+  <div class="sky__layer sky__morning"></div>
+</div>
+
+<!-- Ambient petals / bokeh / burst canvas -->
 <canvas id="petals" aria-hidden="true"></canvas>
 
 <!-- ============ ROYAL SILK-THREAD GATEWAY ============ -->
@@ -51,44 +70,35 @@
 <!-- ============ MAIN SITE ============ -->
 <main id="site" class="site" aria-hidden="true">
 
-  <!-- Scroll-linked golden silk thread timeline -->
-  <div class="thread-rail" id="threadRail" aria-hidden="true">
-    <svg id="threadSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="threadGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f0d98a" />
-          <stop offset="50%" stop-color="#e8a020" />
-          <stop offset="100%" stop-color="#c9a227" />
-        </linearGradient>
-        <filter id="threadGlow" x="-120%" y="-5%" width="340%" height="110%">
-          <feGaussianBlur stdDeviation="2.2" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <path id="threadPath" d="" fill="none" stroke="url(#threadGold)" stroke-width="2.4" stroke-linecap="round" filter="url(#threadGlow)" />
-      <g id="threadNodes"></g>
-    </svg>
-  </div>
-
-  <!-- Hero -->
-  <header class="hero" data-thread="Invitation">
-    <div class="toran toran--hero" aria-hidden="true"></div>
-    <p class="blessing">|| श्री गणेशाय नमः ||</p>
-    <h1 class="hero__title">The Wedding Invitation</h1>
-    <div class="hero__rule" aria-hidden="true"><span></span><i></i><span></span></div>
-    <p class="hero__invite">Mrs. Madhuri &amp; Mr. Sanjay Gandhe<br class="sm-only" /> cordially invite you to the wedding of their elder son</p>
-    <div class="hero__couple">
-      <span class="script hero__name">Kunal</span>
-      <span class="hero__with">with</span>
-      <span class="script hero__name">Pranali</span>
+  <!-- Hero · royal folded letter that unfolds on entry -->
+  <header class="hero" id="hero">
+    <div class="hero__flaps" aria-hidden="true">
+      <span class="letter-flap letter-flap--top"></span>
+      <span class="letter-flap letter-flap--left"></span>
+      <span class="letter-flap letter-flap--right"></span>
     </div>
-    <p class="hero__parentage">Elder daughter of Mrs. Manisha &amp; Mr. Pramod Bahirat</p>
-    <p class="hero__date">31 December 2026 – 01 January 2027 &nbsp;·&nbsp; Pune</p>
+    <div class="toran toran--hero" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="blessing">|| श्री गणेशाय नमः ||</p>
+      <h1 class="hero__title">The Wedding Invitation</h1>
+      <div class="hero__rule" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="hero__invite">Mrs. Madhuri &amp; Mr. Sanjay Gandhe<br class="sm-only" /> cordially invite you to the wedding of their elder son</p>
+      <div class="hero__couple-wrap">
+        <svg class="mandala" id="mandala" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <div class="hero__couple">
+          <span class="script hero__name">Kunal</span>
+          <span class="hero__with">with</span>
+          <span class="script hero__name">Pranali</span>
+        </div>
+      </div>
+      <p class="hero__parentage">Elder daughter of Mrs. Manisha &amp; Mr. Pramod Bahirat</p>
+      <p class="hero__date">31 December 2026 – 01 January 2027 &nbsp;·&nbsp; Pune</p>
+    </div>
     <a href="#countdown" class="scroll-cue" aria-label="Scroll to countdown"><span></span></a>
   </header>
 
   <!-- Countdown + Scratch -->
-  <section class="countdown-section" id="countdown" aria-labelledby="cd-heading" data-thread="Countdown">
+  <section class="countdown-section" id="countdown" aria-labelledby="cd-heading">
     <h2 id="cd-heading" class="section-title">Counting the Moments</h2>
     <p class="section-kicker">Until we celebrate the sacred Muhurat</p>
 
@@ -127,10 +137,19 @@
 
     <div class="cards" id="cards">
       <!-- Haldi -->
-      <article class="card" data-event="haldi" data-thread="Haldi">
+      <article class="card" data-event="haldi">
+        <span class="card__foil" aria-hidden="true"></span>
         <div class="card__index">01 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Brass thali with turmeric">
+            <defs>
+              <radialGradient id="haldiGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe08a" stop-opacity="0.85"/>
+                <stop offset="55%" stop-color="#f6b93b" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f6b93b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="haldi-glow" cx="60" cy="62" r="46" fill="url(#haldiGlow)"/>
             <circle cx="60" cy="64" r="34" fill="none" stroke="#c9a227" stroke-width="3"/>
             <circle cx="60" cy="64" r="27" fill="#f7ecd5" stroke="#e8a020" stroke-width="2"/>
             <path d="M40 70c6-10 34-10 40 0-6 12-34 12-40 0z" fill="#e8a020"/>
@@ -139,6 +158,12 @@
             <circle cx="78" cy="52" r="4" fill="#f0a830"/>
             <circle cx="42" cy="52" r="4" fill="#f0a830"/>
             <path d="M60 34v-8M56 30l4-4 4 4" fill="none" stroke="#b06a12" stroke-width="2"/>
+            <g class="haldi-sparks">
+              <circle class="spark" cx="34" cy="88" r="2.2" fill="#ffd66b"/>
+              <circle class="spark" cx="52" cy="96" r="1.8" fill="#f0a830"/>
+              <circle class="spark" cx="70" cy="92" r="2.1" fill="#ffe08a"/>
+              <circle class="spark" cx="88" cy="84" r="1.7" fill="#ffd66b"/>
+            </g>
           </svg>
         </div>
         <h3 class="card__title">Haldi</h3>
@@ -152,18 +177,25 @@
       </article>
 
       <!-- Sangeet -->
-      <article class="card" data-event="sangeet" data-thread="Sangeet">
+      <article class="card" data-event="sangeet">
+        <span class="card__foil" aria-hidden="true"></span>
         <div class="card__index">02 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Dholak with musical notes">
-            <path d="M40 50c0-8 40-8 40 0v20c0 8-40 8-40 0z" fill="#8a3b1f" stroke="#5a0f1a" stroke-width="2"/>
-            <ellipse cx="60" cy="50" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
-            <ellipse cx="60" cy="70" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
-            <path d="M44 54v12M52 52v16M60 52v16M68 52v16M76 54v12" stroke="#c9a227" stroke-width="1.5"/>
-            <path d="M86 38l6-6m-3 10l6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="90" cy="44" r="3" fill="#c9a227"/>
-            <path d="M30 40l-6-6m3 10l-6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="26" cy="44" r="3" fill="#c9a227"/>
+            <g class="sangeet-dholak">
+              <path d="M40 50c0-8 40-8 40 0v20c0 8-40 8-40 0z" fill="#8a3b1f" stroke="#5a0f1a" stroke-width="2"/>
+              <ellipse cx="60" cy="50" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
+              <ellipse cx="60" cy="70" rx="20" ry="7" fill="#f7ecd5" stroke="#c9a227" stroke-width="2"/>
+              <path d="M44 54v12M52 52v16M60 52v16M68 52v16M76 54v12" stroke="#c9a227" stroke-width="1.5"/>
+            </g>
+            <g class="sangeet-note sangeet-note--1">
+              <path d="M86 38l6-6m-3 10l6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="90" cy="44" r="3" fill="#c9a227"/>
+            </g>
+            <g class="sangeet-note sangeet-note--2">
+              <path d="M30 40l-6-6m3 10l-6-4" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="26" cy="44" r="3" fill="#c9a227"/>
+            </g>
           </svg>
         </div>
         <h3 class="card__title">Sangeet</h3>
@@ -177,7 +209,8 @@
       </article>
 
       <!-- Vidhi -->
-      <article class="card" data-event="vidhi" data-thread="Vidhi">
+      <article class="card" data-event="vidhi">
+        <span class="card__foil" aria-hidden="true"></span>
         <div class="card__index">03 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Kalash with mango leaves and diya">
@@ -186,10 +219,24 @@
             <path d="M52 50c-3-8 3-12 8-16 5 4 11 8 8 16" fill="#3f7a3a"/>
             <path d="M60 34v-6" stroke="#8a6d12" stroke-width="2"/>
             <circle cx="60" cy="26" r="4" fill="#e8a020"/>
-            <path d="M30 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
-            <path d="M38 80c0-4 0-6 0-6" stroke="#e8a020" stroke-width="2" stroke-linecap="round"/>
-            <path d="M74 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
-            <path d="M82 80c0-4 0-6 0-6" stroke="#e8a020" stroke-width="2" stroke-linecap="round"/>
+            <g class="vidhi-incense vidhi-incense--l">
+              <path d="M16 104v-16" stroke="#8a3b1f" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="16" cy="87" r="1.8" fill="#f0a830"/>
+              <path class="wisp" d="M16 84c-4-4 4-7 0-11s4-7 0-11" fill="none" stroke="#c9b79a" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g class="vidhi-incense vidhi-incense--r">
+              <path d="M104 104v-16" stroke="#8a3b1f" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="104" cy="87" r="1.8" fill="#f0a830"/>
+              <path class="wisp" d="M104 84c-4-4 4-7 0-11s4-7 0-11" fill="none" stroke="#c9b79a" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g class="vidhi-diya vidhi-diya--l">
+              <path d="M30 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
+              <path class="vidhi-flame" d="M38 79c-3-4-1-7 0-10 2 3 4 6 0 10z" fill="#f6b93b"/>
+            </g>
+            <g class="vidhi-diya vidhi-diya--r">
+              <path d="M74 84c4-6 12-6 16 0-4 4-12 4-16 0z" fill="#d9822b"/>
+              <path class="vidhi-flame" d="M82 79c-3-4-1-7 0-10 2 3 4 6 0 10z" fill="#f6b93b"/>
+            </g>
           </svg>
         </div>
         <h3 class="card__title">Vidhi</h3>
@@ -203,15 +250,24 @@
       </article>
 
       <!-- Wedding -->
-      <article class="card card--feature" data-event="wedding" data-thread="Wedding">
+      <article class="card card--feature" data-event="wedding">
+        <span class="card__foil" aria-hidden="true"></span>
         <div class="card__index">04 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Twin marigold varmala garlands">
+            <defs>
+              <radialGradient id="weddingGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.9"/>
+                <stop offset="55%" stop-color="#f0a830" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f0a830" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle class="wedding-glow" cx="60" cy="58" r="48" fill="url(#weddingGlow)"/>
             <path d="M34 40c0 26 26 44 26 44s26-18 26-44" fill="none" stroke="#3f7a3a" stroke-width="2"/>
-            <g fill="#e8a020">
+            <g class="varmala varmala--left" fill="#e8a020">
               <circle cx="34" cy="40" r="5"/><circle cx="40" cy="52" r="5"/><circle cx="47" cy="63" r="5"/><circle cx="55" cy="73" r="5"/><circle cx="60" cy="84" r="5"/>
             </g>
-            <g fill="#f0a830">
+            <g class="varmala varmala--right" fill="#f0a830">
               <circle cx="86" cy="40" r="5"/><circle cx="80" cy="52" r="5"/><circle cx="73" cy="63" r="5"/><circle cx="65" cy="73" r="5"/>
             </g>
             <circle cx="60" cy="30" r="4" fill="#c9a227"/>
@@ -232,7 +288,7 @@
   </section>
 
   <!-- Venue -->
-  <section class="venue" aria-labelledby="venue-heading" data-thread="Venue">
+  <section class="venue" aria-labelledby="venue-heading">
     <h2 id="venue-heading" class="section-title">The Venue</h2>
     <div class="venue-card">
       <div class="venue-card__pin" aria-hidden="true">
@@ -246,7 +302,7 @@
   </section>
 
   <!-- Closing -->
-  <footer class="closing" data-thread="With Love">
+  <footer class="closing">
     <div class="closing__orn" aria-hidden="true">❦</div>
     <p class="script closing__love">With love,</p>
     <p class="closing__family">the Gandhe family</p>
