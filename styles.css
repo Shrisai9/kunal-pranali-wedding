@@ -177,12 +177,23 @@ a { color: inherit; text-decoration: none; }
   z-index: 2;
   transition: color 0.4s linear;
 }
-body[data-sky="evening"] .celebrations .section-title {
+body[data-sky="evening"] .celebrations .section-title,
+body[data-sky="evening"] .venue .section-title {
   color: var(--gold-light);
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 }
-body[data-sky="evening"] .celebrations .section-kicker {
+body[data-sky="evening"] .celebrations .section-kicker,
+body[data-sky="evening"] .venue .section-kicker {
   color: rgba(250, 243, 227, 0.86);
+}
+body[data-sky="evening"] .closing__orn,
+body[data-sky="evening"] .closing__love,
+body[data-sky="evening"] .closing__family {
+  color: var(--gold-light);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+body[data-sky="evening"] .closing__date {
+  color: rgba(250, 243, 227, 0.82);
 }
 
 /* Lush SVG floral garlands (marigold + mango leaf + jasmine) */

@@ -622,7 +622,7 @@
       ticking = false;
       var vh = window.innerHeight || document.documentElement.clientHeight;
       var ref = (window.scrollY || window.pageYOffset || 0) + vh * 0.5;
-      var phase = ref < sCenter - vh * 0.12 ? "afternoon" : (ref < vCenter - vh * 0.12 ? "evening" : "morning");
+      var phase = ref < sCenter - vh * 0.12 ? "afternoon" : "evening";
       if (sky.dataset.phase !== phase) sky.dataset.phase = phase;
       if (document.body.dataset.sky !== phase) document.body.dataset.sky = phase;
     }
