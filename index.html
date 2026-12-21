@@ -17,31 +17,61 @@
 <!-- Ambient petals / bokeh canvas -->
 <canvas id="petals" aria-hidden="true"></canvas>
 
-<!-- ============ TAP TO ENTER GATEWAY ============ -->
+<!-- ============ ROYAL SILK-THREAD GATEWAY ============ -->
 <div id="gateway" class="gateway" role="dialog" aria-modal="true" aria-label="Wedding invitation gateway">
-  <div class="gateway__veil"></div>
-  <div class="gateway__arch">
-    <div class="toran" aria-hidden="true"></div>
-    <p class="blessing blessing--gateway">|| श्री गणेशाय नमः ||</p>
-    <div class="gateway__names">
-      <span class="script">Kunal</span>
-      <span class="amp">&amp;</span>
-      <span class="script">Pranali</span>
+  <div class="gateway__curtain gateway__curtain--left" aria-hidden="true"></div>
+  <div class="gateway__curtain gateway__curtain--right" aria-hidden="true"></div>
+  <div class="gateway__inner">
+    <div class="gateway__arch">
+      <div class="toran" aria-hidden="true"></div>
+      <p class="blessing blessing--gateway">|| श्री गणेशाय नमः ||</p>
+      <div class="gateway__names">
+        <span class="script">Kunal</span>
+        <span class="amp">&amp;</span>
+        <span class="script">Pranali</span>
+      </div>
+      <p class="gateway__sub">The Wedding Invitation</p>
+      <div class="thread-pull" id="threadPull" role="button" tabindex="0" aria-label="Pull the golden thread to open the invitation">
+        <span class="thread-pull__thread" aria-hidden="true"></span>
+        <span class="thread-pull__tassel" aria-hidden="true">
+          <span class="thread-pull__knot"></span>
+          <span class="thread-pull__fringe"></span>
+        </span>
+        <span class="thread-pull__seal" aria-hidden="true">
+          <span class="seal__ring"></span>
+          <span class="seal__mono">K<span>&amp;</span>P</span>
+        </span>
+      </div>
+      <p class="gateway__hint" id="gatewayHint">Pull the golden thread</p>
+      <p class="gateway__date">31 Dec 2026 · Pune</p>
     </div>
-    <p class="gateway__sub">The Wedding Invitation</p>
-    <button id="enterBtn" class="enter-btn" type="button">
-      <span>Tap to Open Invitation</span>
-      <span class="enter-btn__shine" aria-hidden="true"></span>
-    </button>
-    <p class="gateway__date">31 Dec 2026 · Pune</p>
   </div>
 </div>
 
 <!-- ============ MAIN SITE ============ -->
 <main id="site" class="site" aria-hidden="true">
 
+  <!-- Scroll-linked golden silk thread timeline -->
+  <div class="thread-rail" id="threadRail" aria-hidden="true">
+    <svg id="threadSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="threadGold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f0d98a" />
+          <stop offset="50%" stop-color="#e8a020" />
+          <stop offset="100%" stop-color="#c9a227" />
+        </linearGradient>
+        <filter id="threadGlow" x="-120%" y="-5%" width="340%" height="110%">
+          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <path id="threadPath" d="" fill="none" stroke="url(#threadGold)" stroke-width="2.4" stroke-linecap="round" filter="url(#threadGlow)" />
+      <g id="threadNodes"></g>
+    </svg>
+  </div>
+
   <!-- Hero -->
-  <header class="hero">
+  <header class="hero" data-thread="Invitation">
     <div class="toran toran--hero" aria-hidden="true"></div>
     <p class="blessing">|| श्री गणेशाय नमः ||</p>
     <h1 class="hero__title">The Wedding Invitation</h1>
@@ -58,7 +88,7 @@
   </header>
 
   <!-- Countdown + Scratch -->
-  <section class="countdown-section" id="countdown" aria-labelledby="cd-heading">
+  <section class="countdown-section" id="countdown" aria-labelledby="cd-heading" data-thread="Countdown">
     <h2 id="cd-heading" class="section-title">Counting the Moments</h2>
     <p class="section-kicker">Until we celebrate the sacred Muhurat</p>
 
@@ -97,7 +127,7 @@
 
     <div class="cards" id="cards">
       <!-- Haldi -->
-      <article class="card" data-event="haldi">
+      <article class="card" data-event="haldi" data-thread="Haldi">
         <div class="card__index">01 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Brass thali with turmeric">
@@ -122,7 +152,7 @@
       </article>
 
       <!-- Sangeet -->
-      <article class="card" data-event="sangeet">
+      <article class="card" data-event="sangeet" data-thread="Sangeet">
         <div class="card__index">02 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Dholak with musical notes">
@@ -147,7 +177,7 @@
       </article>
 
       <!-- Vidhi -->
-      <article class="card" data-event="vidhi">
+      <article class="card" data-event="vidhi" data-thread="Vidhi">
         <div class="card__index">03 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Kalash with mango leaves and diya">
@@ -173,7 +203,7 @@
       </article>
 
       <!-- Wedding -->
-      <article class="card card--feature" data-event="wedding">
+      <article class="card card--feature" data-event="wedding" data-thread="Wedding">
         <div class="card__index">04 / 04</div>
         <div class="card__art" aria-hidden="true">
           <svg viewBox="0 0 120 120" role="img" aria-label="Twin marigold varmala garlands">
@@ -202,7 +232,7 @@
   </section>
 
   <!-- Venue -->
-  <section class="venue" aria-labelledby="venue-heading">
+  <section class="venue" aria-labelledby="venue-heading" data-thread="Venue">
     <h2 id="venue-heading" class="section-title">The Venue</h2>
     <div class="venue-card">
       <div class="venue-card__pin" aria-hidden="true">
@@ -216,7 +246,7 @@
   </section>
 
   <!-- Closing -->
-  <footer class="closing">
+  <footer class="closing" data-thread="With Love">
     <div class="closing__orn" aria-hidden="true">❦</div>
     <p class="script closing__love">With love,</p>
     <p class="closing__family">the Gandhe family</p>
@@ -224,10 +254,11 @@
   </footer>
 </main>
 
-<!-- Music toggle -->
-<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient music" title="Ambient music">
-  <svg class="music-toggle__on" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg>
-  <svg class="music-toggle__off" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z" fill="currentColor"/></svg>
+<!-- Music toggle pill -->
+<button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Mute or unmute music" title="Wedding melody">
+  <svg class="music-toggle__on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg>
+  <svg class="music-toggle__off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 00-2.5-4v8a4.5 4.5 0 002.5-4zM14 3.2v2.1a7 7 0 010 13.4v2.1a9 9 0 000-17.6z" fill="currentColor"/></svg>
+  <span class="music-toggle__label" id="musicLabel">Unmute</span>
 </button>
 
 <script src="script.js" defer></script>
